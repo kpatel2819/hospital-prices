@@ -1,0 +1,61 @@
+import pandas as pd
+
+def read_raw(path):
+    return pd.read_csv(path, skiprows=2, dtype = str, encoding="utf-8-sig", low_memory = False)
+
+def standardize(tall, hospital): #into 8 cols 
+    parts = []
+    for i in range(1,5):
+        if f"code|{i}" not in tall.columns:
+            continue 
+        part = tall[tall[f"code|{i}|type"].isin(["CPT", "HCPCS"])]
+        parts.append(pd.DataFrame({
+            "hospital": hospital,
+            "code": part[f"code|{i}"],
+            "description": part["description"],
+            "setting": part["setting"],
+            "payer": part["payer_name"],
+            "plan": part["plan_name"],
+            "price": pd.to_numeric(
+                part["standard_charge|negotiated_dollar"], errors="coerce"
+            ),
+            "method": part["standard_charge|methodology"],
+        }))
+    return pd.concat(parts, ignore_index=True).drop_duplicates()
+
+def clean_tall (path, hospital):
+    raw = read_raw(path)
+    return standardize(raw[raw["payer_name"].notna()], hospital)
+
+#need for grady, has different format than the other two
+def clean_wide(path, hospital):
+    raw = read_raw(path)
+    base_cols = [c for c in raw if c.startswith("code|")] + ["description", "setting"] # all shares
+    price_cols = [c for c in raw if c.endswith("|negotiated_dollar")]
+    tables = []
+    for price_col in price_cols: #builds small table per plan
+        _, payer, plan, _ = price_col.split("|")
+        method_col = f"standard_charge|{payer}|{plan}|methodology"
+        table = raw[base_cols].copy()
+        table["payer_name"] = payer
+        table["plan_name"] = plan
+        table["standard_charge|negotiated_dollar"] = raw[price_col]
+        table["standard_charge|methodology"] = raw[method_col]
+        tables.append(table[raw[price_col].notna() | raw[method_col].notna()])
+
+    return standardize(pd.concat(tables, ignore_index=True), hospital)
+
+
+if __name__ == "__main__":
+    prices = pd.concat([
+        clean_tall("data/raw/emory_university.csv", "Emory University"),
+        clean_tall("data/raw/wellstar.csv", "Wellstar Kennestone"),
+        clean_wide("data/raw/grady.csv", "Grady"),
+    ], ignore_index=True)
+    print(prices.shape)
+    print(prices["hospital"].value_counts())
+    check = prices[(prices["code"] == "73721") & (prices["payer"] == "Aetna")]
+    print(check[["hospital", "plan", "price"]])
+
+ 
+ 
