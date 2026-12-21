@@ -1,9 +1,10 @@
 import pandas as pd
+from pathlib import Path
 
 def read_raw(path):
     return pd.read_csv(path, skiprows=2, dtype = str, encoding="utf-8-sig", low_memory = False)
 
-def standardize(tall, hospital): #into 8 cols 
+def standardize(tall, hospital): #into 10 cols 
     parts = []
     for i in range(1,5):
         if f"code|{i}" not in tall.columns:
@@ -14,6 +15,8 @@ def standardize(tall, hospital): #into 8 cols
             "code": part[f"code|{i}"],
             "description": part["description"],
             "setting": part["setting"],
+            "billing_class" : part.get("billing_class"),
+            "modifiers" : part.get("modifiers"),
             "payer": part["payer_name"],
             "plan": part["plan_name"],
             "price": pd.to_numeric(
@@ -30,7 +33,7 @@ def clean_tall (path, hospital):
 #need for grady, has different format than the other two
 def clean_wide(path, hospital):
     raw = read_raw(path)
-    base_cols = [c for c in raw if c.startswith("code|")] + ["description", "setting"] # all shares
+    base_cols = [c for c in raw if c.startswith("code|")] + ["description", "setting", "billing_class", "modifiers"] # all shares
     price_cols = [c for c in raw if c.endswith("|negotiated_dollar")]
     tables = []
     for price_col in price_cols: #builds small table per plan
@@ -54,8 +57,14 @@ if __name__ == "__main__":
     ], ignore_index=True)
     print(prices.shape)
     print(prices["hospital"].value_counts())
-    check = prices[(prices["code"] == "73721") & (prices["payer"] == "Aetna")]
-    print(check[["hospital", "plan", "price"]])
+    check = prices[
+        (prices["code"] == "73721")
+        & (prices["payer"] == "Aetna")
+        & (prices["billing_class"] != "professional")
+        & (prices["modifiers"].isna())
+    ]
+    print(check[["hospital", "plan", "price", "method"]])
 
- 
+    Path("data/clean").mkdir(parents=True, exist_ok=True)
+    prices.to_parquet("data/clean/prices.parquet", index=False)
  
