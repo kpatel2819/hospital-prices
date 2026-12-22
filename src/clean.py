@@ -1,5 +1,6 @@
 import pandas as pd
 from pathlib import Path
+import yaml
 
 def read_raw(path):
     return pd.read_csv(path, skiprows=2, dtype = str, encoding="utf-8-sig", low_memory = False)
@@ -30,7 +31,7 @@ def clean_tall (path, hospital):
     raw = read_raw(path)
     return standardize(raw[raw["payer_name"].notna()], hospital)
 
-#need for grady, has different format than the other two
+#need for grady, has different format than the other two (also has partial charges)
 def clean_wide(path, hospital):
     raw = read_raw(path)
     base_cols = [c for c in raw if c.startswith("code|")] + ["description", "setting", "billing_class", "modifiers"] # all shares
@@ -48,13 +49,20 @@ def clean_wide(path, hospital):
 
     return standardize(pd.concat(tables, ignore_index=True), hospital)
 
+def clean_all(config_path): #brings all together sends fields to respective funcs
+    with open(config_path) as f:
+        hospitals = yaml.safe_load(f)
+        cleaners = {"tall": clean_tall, "wide": clean_wide}
+        tables = []
+        for h in hospitals:
+            clean = cleaners[h["layout"]]
+            tables.append(clean(h["file"], h["name"]))
+        return pd.concat(tables, ignore_index=True)
+        
+
 
 if __name__ == "__main__":
-    prices = pd.concat([
-        clean_tall("data/raw/emory_university.csv", "Emory University"),
-        clean_tall("data/raw/wellstar.csv", "Wellstar Kennestone"),
-        clean_wide("data/raw/grady.csv", "Grady"),
-    ], ignore_index=True)
+    prices = clean_all('config/hospitals.yml')
     print(prices.shape)
     print(prices["hospital"].value_counts())
     check = prices[

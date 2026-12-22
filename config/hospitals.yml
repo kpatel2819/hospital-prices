@@ -1,0 +1,14 @@
+- name: Emory University
+  file: data/raw/emory_university.csv
+  layout: tall
+  file_date: "2026-04-01"
+
+- name: Wellstar Kennestone
+  file: data/raw/wellstar.csv
+  layout: tall # which cleaning func
+  file_date: "2026-04-01"
+
+- name: Grady
+  file: data/raw/grady.csv
+  layout: wide
+  file_date: "2026-01-01"
