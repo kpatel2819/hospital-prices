@@ -34,11 +34,22 @@ models:
           - accepted_values:
               arguments:
                 values: ['medicare', 'medicaid', 'exchange', 'commercial', 'government', 'other']
+  - name: procedure_prices
+    columns:
+      - name: procedure_name
+        data_tests:
+          - not_null
 
 seeds:
   - name: insurer_names
     columns:
       - name: payer
+        data_tests:
+          - not_null
+          - unique
+  - name: procedures
+    columns:
+      - name: code
         data_tests:
           - not_null
           - unique
