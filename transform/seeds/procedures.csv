@@ -1,0 +1,21 @@
+code,name,category
+73721,Leg joint MRI (no contrast),Imaging
+70551,Brain MRI (no contrast),Imaging
+72148,Lower back MRI (no contrast),Imaging
+70450,Head CT (no contrast),Imaging
+74177,Belly and pelvis CT (with contrast),Imaging
+71046,Chest X-ray (2 views),Imaging
+77067,Screening mammogram,Imaging
+76700,Full belly ultrasound,Imaging
+93306,Heart ultrasound,Heart
+93005,Heart rhythm test (ECG),Heart
+80053,Full metabolic blood panel,Lab
+80061,Cholesterol panel,Lab
+85025,Complete blood count,Lab
+83036,A1c diabetes test,Lab
+84443,Thyroid test (TSH),Lab
+45378,Colonoscopy,Procedure
+45380,Colonoscopy with biopsy,Procedure
+43239,Upper endoscopy with biopsy,Procedure
+99283,ER visit (moderate),Emergency
+99285,ER visit (most serious),Emergency

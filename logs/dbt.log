@@ -14,3 +14,49 @@ Runtime Error
 [0m16:19:38.384790 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1063a1ed0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107fcfe20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107fcf1c0>]}
 [0m16:19:38.385098 [debug] [MainThread]: Flushing usage events
 [0m16:19:38.816396 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m18:32:08.378060 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104209f00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1203d3490>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1203d2dd0>]}
+
+
+============================== 18:32:08.381561 | 8dbd4601-7481-41f8-8958-f5b9ff905816 ==============================
+[0m18:32:08.381561 [info ] [MainThread]: Running with dbt=1.12.8
+[0m18:32:08.382066 [debug] [MainThread]: running dbt with arguments {'no_print': 'None', 'use_colors': 'True', 'quiet': 'False', 'log_format': 'default', 'debug': 'False', 'introspect': 'True', 'warn_error': 'None', 'fail_fast': 'False', 'cache_selected_only': 'False', 'hints_enabled': 'True', 'partial_parse': 'True', 'profiles_dir': '/Users/kusalpatel/.dbt', 'static_parser': 'True', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'write_json': 'True', 'invocation_command': 'dbt build', 'printer_width': '80', 'use_experimental_parser': 'False', 'empty': 'False', 'send_anonymous_usage_stats': 'True', 'indirect_selection': 'eager', 'log_path': 'logs', 'version_check': 'True', 'log_cache_events': 'False', 'target_path': 'None'}
+[0m18:32:08.382614 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /Users/kusalpatel/Downloads/hospital_prices/hospital-prices/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m18:32:08.384254 [debug] [MainThread]: Resource report: {"command_name": "build", "command_success": false, "command_wall_clock_time": 0.085327916, "process_in_blocks": "0", "process_kernel_time": 0.13456, "process_mem_max_rss": "106168320", "process_out_blocks": "0", "process_user_time": 1.19889}
+[0m18:32:08.384698 [debug] [MainThread]: Command `dbt build` failed at 18:32:08.384615 after 0.09 seconds
+[0m18:32:08.385004 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104209f00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1203d3e50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1203d31c0>]}
+[0m18:32:08.385335 [debug] [MainThread]: Flushing usage events
+[0m18:32:08.583001 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m18:32:36.643067 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104141ea0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1063d34f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1063d2e30>]}
+
+
+============================== 18:32:36.646504 | e78c7a6b-b357-4f7e-bece-1aa192607200 ==============================
+[0m18:32:36.646504 [info ] [MainThread]: Running with dbt=1.12.8
+[0m18:32:36.646998 [debug] [MainThread]: running dbt with arguments {'fail_fast': 'False', 'no_print': 'None', 'use_colors': 'True', 'empty': 'False', 'send_anonymous_usage_stats': 'True', 'partial_parse': 'True', 'debug': 'False', 'printer_width': '80', 'static_parser': 'True', 'version_check': 'True', 'maximum_seed_size_mib': '1', 'cache_selected_only': 'False', 'use_experimental_parser': 'False', 'invocation_command': 'dbt build', 'hints_enabled': 'True', 'profiles_dir': '/Users/kusalpatel/.dbt', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'introspect': 'True', 'log_format': 'default', 'log_path': '/Users/kusalpatel/Downloads/hospital_prices/hospital-prices/logs', 'log_cache_events': 'False', 'quiet': 'False', 'warn_error': 'None', 'indirect_selection': 'eager', 'write_json': 'True'}
+[0m18:32:36.649563 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  Could not find profile named 'hospital_prices'
+[0m18:32:36.650979 [debug] [MainThread]: Resource report: {"command_name": "build", "command_success": false, "command_wall_clock_time": 0.086189955, "process_in_blocks": "0", "process_kernel_time": 0.136223, "process_mem_max_rss": "107282432", "process_out_blocks": "0", "process_user_time": 1.200277}
+[0m18:32:36.651472 [debug] [MainThread]: Command `dbt build` failed at 18:32:36.651382 after 0.09 seconds
+[0m18:32:36.651800 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104141ea0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1063d0100>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1063d18d0>]}
+[0m18:32:36.652121 [debug] [MainThread]: Flushing usage events
+[0m18:32:36.877757 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m18:33:29.757141 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x103b81e40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1059d3490>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1059d2dd0>]}
+
+
+============================== 18:33:29.760683 | 37af1a1d-d8db-4870-bc28-462ed9e8f04a ==============================
+[0m18:33:29.760683 [info ] [MainThread]: Running with dbt=1.12.8
+[0m18:33:29.761258 [debug] [MainThread]: running dbt with arguments {'quiet': 'False', 'warn_error': 'None', 'invocation_command': 'dbt build', 'target_path': 'None', 'log_format': 'default', 'fail_fast': 'False', 'indirect_selection': 'eager', 'debug': 'False', 'introspect': 'True', 'empty': 'False', 'log_cache_events': 'False', 'send_anonymous_usage_stats': 'True', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'use_colors': 'True', 'use_experimental_parser': 'False', 'cache_selected_only': 'False', 'hints_enabled': 'True', 'partial_parse': 'True', 'profiles_dir': '/Users/kusalpatel/.dbt', 'write_json': 'True', 'no_print': 'None', 'version_check': 'True', 'printer_width': '80', 'log_path': 'logs'}
+[0m18:33:29.761816 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /Users/kusalpatel/Downloads/hospital_prices/hospital-prices/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m18:33:29.763248 [debug] [MainThread]: Resource report: {"command_name": "build", "command_success": false, "command_wall_clock_time": 0.086293206, "process_in_blocks": "0", "process_kernel_time": 0.157983, "process_mem_max_rss": "108511232", "process_out_blocks": "0", "process_user_time": 1.390803}
+[0m18:33:29.763776 [debug] [MainThread]: Command `dbt build` failed at 18:33:29.763682 after 0.09 seconds
+[0m18:33:29.764178 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x103b81e40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1059d3d90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1059d31c0>]}
+[0m18:33:29.764498 [debug] [MainThread]: Flushing usage events
+[0m18:33:30.028124 [debug] [MainThread]: An error was encountered while trying to flush usage events

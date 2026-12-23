@@ -33,7 +33,7 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: ['medicare', 'medicaid', 'exchange', 'commercial', 'other']
+                values: ['medicare', 'medicaid', 'exchange', 'commercial', 'government', 'other']
 
 seeds:
   - name: insurer_names

@@ -4,6 +4,7 @@ select
     p.hospital, p.code, p.description, p.setting,
     p.payer, n.insurer, p.plan,
     case
+        when n.insurer in ('VACCN', 'USP Naphcare') then 'government'
         when lower(p.plan) ~ 'medicare' then 'medicare'
         when lower(p.plan) ~ 'medicaid' then 'medicaid'
         when lower(p.plan) ~ 'exchange|marketplace|ifp' then 'exchange'
