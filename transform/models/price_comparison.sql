@@ -2,7 +2,15 @@
 
 select
     p.hospital, p.code, p.description, p.setting,
-    p.payer, n.insurer, p.plan, p.price, p.method
+    p.payer, n.insurer, p.plan,
+    case
+        when lower(p.plan) ~ 'medicare' then 'medicare'
+        when lower(p.plan) ~ 'medicaid' then 'medicaid'
+        when lower(p.plan) ~ 'exchange|marketplace|ifp' then 'exchange'
+        when lower(p.plan) ~ 'commercial|hmo|ppo|pos|local plus|core|charter|surest' then 'commercial'
+        else 'other'
+    end as plan_type,
+    p.price, p.method
 from {{ ref('stg_prices') }} as p
 left join {{ ref('insurer_names') }} as n
     on p.payer = n.payer
