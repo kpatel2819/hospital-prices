@@ -1,0 +1,4 @@
+name: hospital_prices
+version: "1.0.0"
+profile: hospital_prices
+model-paths: ["models"]

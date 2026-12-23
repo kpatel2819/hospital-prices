@@ -2,3 +2,6 @@ data/
 .venv/
 .DS_store
 .env
+transform/target/
+transform/logs/
+transform/.user.yml
