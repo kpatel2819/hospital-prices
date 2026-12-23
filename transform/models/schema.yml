@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_prices
+    columns: 
+      - name: price_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['fixed', 'percentage', 'other']
+  - name: price_comparison
+    columns: 
+      - name: hospital
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Emory University', 'Wellstar', 'Grady']
+      - name: code
+        data_tests:
+          - not_null
+      - name: payer
+        data_tests:
+        - not_null
+      - name: price
+        data_tests:
+          - not_null
