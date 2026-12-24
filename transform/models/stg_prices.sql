@@ -1,4 +1,4 @@
-select 
+select  
     hospital,
     code,
     description,
@@ -16,3 +16,5 @@ select
             end as price_type
     from {{source('raw', 'prices') }}
     where price is not null
+
+-- offers light clean, "staging"

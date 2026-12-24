@@ -18,3 +18,5 @@ left join {{ ref('insurer_names') }} as n
 where p.billing_class is distinct from 'professional'
   and p.modifiers is null
   and p.price_type = 'fixed'
+
+-- keeps only fair prices, also sorts plans into types and removes prices that arent comparable
