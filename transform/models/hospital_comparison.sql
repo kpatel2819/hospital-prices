@@ -10,3 +10,5 @@ select
     count(*) as num_prices
 from {{ ref("procedure_prices") }}
 group by code, procedure_name, category, insurer, plan_type, hospital
+ 
+-- for biggest gaps between insurances
