@@ -3,7 +3,7 @@
   layout: tall
   file_date: "2026-04-01"
 
-- name: Wellstar Kennestone
+- name: Wellstar 
   file: data/raw/wellstar.csv
   layout: tall # which cleaning func
   file_date: "2026-04-01"

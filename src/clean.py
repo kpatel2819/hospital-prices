@@ -1,6 +1,7 @@
 import pandas as pd
 from pathlib import Path
 import yaml
+from storage import download_if_missing
 
 def read_raw(path):
     return pd.read_csv(path, skiprows=2, dtype = str, encoding="utf-8-sig", low_memory = False)
@@ -56,7 +57,7 @@ def clean_all(config_path): #brings all together sends fields to respective func
         tables = []
         for h in hospitals:
             clean = cleaners[h["layout"]]
-            tables.append(clean(h["file"], h["name"]))
+            tables.append(clean(download_if_missing(h), h["name"]))
         return pd.concat(tables, ignore_index=True)
         
 
