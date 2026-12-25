@@ -19,3 +19,29 @@ code,name,category
 43239,Upper endoscopy with biopsy,Procedure
 99283,ER visit (moderate),Emergency
 99285,ER visit (most serious),Emergency
+73221,Arm joint MRI (no contrast),Imaging
+72141,Neck MRI (no contrast),Imaging
+70553,Brain MRI (without and with contrast),Imaging
+71250,Chest CT (no contrast),Imaging
+74176,Belly and pelvis CT (no contrast),Imaging
+76830,Transvaginal ultrasound,Imaging
+76805,Pregnancy ultrasound (after first trimester),Imaging
+77066,Diagnostic mammogram (both breasts),Imaging
+77080,Bone density scan,Imaging
+73630,Foot X-ray (3 or more views),Imaging
+73030,Shoulder X-ray (2 or more views),Imaging
+73562,Knee X-ray (3 views),Imaging
+72100,Lower back X-ray (2 or 3 views),Imaging
+93880,Neck artery ultrasound,Heart
+80048,Basic metabolic blood panel,Lab
+80076,Liver blood panel,Lab
+81001,Urine test (with microscope),Lab
+85610,Blood clotting test (PT/INR),Lab
+84153,Prostate test (PSA),Lab
+82306,Vitamin D test,Lab
+87086,Urine culture,Lab
+45385,Colonoscopy with polyp removal,Procedure
+43235,Upper endoscopy,Procedure
+95810,Overnight sleep study,Procedure
+97110,Physical therapy exercises (15 minutes),Procedure
+99284,ER visit (serious),Emergency
