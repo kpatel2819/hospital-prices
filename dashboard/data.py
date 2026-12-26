@@ -4,7 +4,7 @@ import psycopg
 import streamlit as st
 from dotenv import load_dotenv
 
-HOSPITALS = ["Emory University", "Grady", "Wellstar", "Northside"]
+HOSPITALS = ["Emory University", "Grady", "Northside", "Piedmont", "Wellstar"]
 PLAN_TYPES = {
     "Through a job (commercial)": "commercial",
     "Bought yourself (exchange)": "exchange",

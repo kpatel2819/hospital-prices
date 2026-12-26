@@ -17,3 +17,9 @@
   file: data/raw/northside.json
   layout: json
   file_date: "2026-02-14"
+
+- name: Piedmont
+  file: data/raw/piedmont.zip
+  layout: tall
+  file_date: "2026-07-01"
+

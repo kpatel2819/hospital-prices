@@ -16,7 +16,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['Emory University', 'Wellstar', 'Grady', 'Northside']
+                values: ['Emory University', 'Wellstar', 'Grady', 'Northside', "Piedmont"]
       - name: insurer
         data_tests:
           - not_null

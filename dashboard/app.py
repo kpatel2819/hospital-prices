@@ -2,6 +2,7 @@ import streamlit as st
 from data import BILLING_NOTES, HOSPITALS, PLAN_TYPES, load_comparison
 
 # title and instructions
+st.set_page_config(layout="wide")
 st.title("Atlanta Hospital Price Comparer")
 with st.expander("How to use this"):
     st.markdown("""
@@ -34,7 +35,7 @@ for column, hospital in zip(st.columns(len(HOSPITALS)), HOSPITALS):
     if hospital in prices:
         column.metric(hospital, f"${prices[hospital]:,.2f}")
     else:
-        column.metric(hospital, "No price listed")
+        column.metric(hospital, "Not listed")
 # how big the gap is
 if len(prices) >= 2:
     cheapest = min(prices, key=prices.get)

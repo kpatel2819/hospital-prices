@@ -9,15 +9,17 @@ def price_range(low, high):
         return f"${low:,.2f}"
     return f"${low:,.2f} to ${high:,.2f}"
 
-# say whether two hospitals set their prices the same way
 def compare_methods(cheap_method, pricey_method):
+    bundled = ("case rate", "per diem")
     if "," in cheap_method or "," in pricey_method:
         return "Mixed"
     if cheap_method == pricey_method:
         return "Yes"
-    if pricey_method == "case rate":
-        return "No, priciest may cover more"
-    return "No, cheapest may cover more"
+    if cheap_method in bundled and pricey_method in bundled:
+        return "No, both may include extras"
+    if pricey_method in bundled:
+        return "No, priciest may include extras"
+    return "No, cheapest may include extras"
 
 # find the cheapest and priciest hospital for each procedure and insurer
 def find_gaps(data):
@@ -83,4 +85,4 @@ st.dataframe(
         "same_way": "Priced the same way?",
     },
 )
-st.caption("Differences use each hospital's typical (middle) price. Some hospitals set one price for the whole case, which may cover more than the procedure itself.")
+st.caption("Differences use each hospital's typical (middle) price. Surgery prices are the hardest to compare, because some may leave out things like implants. Some hospitals also set one price for the whole visit, which may include extras.")

@@ -4,13 +4,14 @@
 select
     p.hospital, p.code, p.description, p.setting,
     p.payer, n.insurer, p.plan,
-    case
+      case
         when n.insurer in ('VACCN', 'USP Naphcare') then 'government'
         when lower(p.plan) ~ 'medicare' then 'medicare'
         when lower(p.plan) ~ 'medicaid' then 'medicaid'
-        when lower(p.plan) ~ 'exchange|marketplace|ifp|pathway|^oscar$' then 'exchange'
+        when lower(p.plan) ~ 'exchange|marketplace|ifp|pathway|^oscar$|cigna connect' then 'exchange'
         when lower(p.plan) ~ 'commercial|hmo|ppo|pos|local plus|core|charter|surest' then 'commercial'
         when lower(p.plan) ~ '^cigna(-[a-z])?$|^kaiser_sf|heritage|blue hpn|whole health' then 'commercial'
+        when lower(p.plan) ~ '^alliant$|^united healthcare$' then 'commercial'
         else 'other'
     end as plan_type,
     p.price, p.method

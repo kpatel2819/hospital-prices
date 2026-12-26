@@ -29,9 +29,24 @@ def standardize(tall, hospital): #into 10 cols
         }))
     return pd.concat(parts, ignore_index=True).drop_duplicates()
 
+#revenue codes 096-098 mean doctor fees, for files with no billing_class column
+def add_billing_class(raw):
+    is_doctor = pd.Series(False, index=raw.index)
+    for i in range(1, 5):
+        if f"code|{i}" not in raw.columns:
+            continue
+        is_rc = raw[f"code|{i}|type"] == "RC"
+        is_doctor |= is_rc & raw[f"code|{i}"].str.startswith(("096", "097", "098"), na=False)
+    raw["billing_class"] = is_doctor.map({True: "professional", False: "facility"})
+
 def clean_tall(path, hospital):
     raw = read_raw(path)
-    return standardize(raw[raw["payer_name"].notna()], hospital)
+    raw = raw[raw["payer_name"].notna()].copy()
+    if "billing_class" not in raw.columns:
+        add_billing_class(raw)
+    #piedmont adds an id to names, like KAISER [10500]
+    raw["payer_name"] = raw["payer_name"].str.replace(r"\s*\[\d+\]$", "", regex=True)
+    return standardize(raw, hospital)
 
 #need for grady, has different format than the other two (also has partial charges)
 def clean_wide(path, hospital):
