@@ -12,3 +12,8 @@
   file: data/raw/grady.csv
   layout: wide
   file_date: "2026-01-01"
+  
+- name: Northside
+  file: data/raw/northside.json
+  layout: json
+  file_date: "2026-02-14"

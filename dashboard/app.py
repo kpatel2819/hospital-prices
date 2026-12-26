@@ -30,12 +30,11 @@ matches = matches[matches["insurer"] == insurer]
 
 # prices at each hospital
 prices = dict(zip(matches["hospital"], matches["typical_price"]))
-for column, hospital in zip(st.columns(3), HOSPITALS):
+for column, hospital in zip(st.columns(len(HOSPITALS)), HOSPITALS):
     if hospital in prices:
         column.metric(hospital, f"${prices[hospital]:,.2f}")
     else:
         column.metric(hospital, "No price listed")
-
 # how big the gap is
 if len(prices) >= 2:
     cheapest = min(prices, key=prices.get)
@@ -45,8 +44,9 @@ if len(prices) >= 2:
         st.write("Prices are about the same at these hospitals.")
     else:
         st.write(f"**{priciest}** costs {times_more:.1f} times as much as **{cheapest}**.")
+    if PLAN_TYPES[plan_label] == "medicare" and times_more > 2:
+        st.warning("Medicare Advantage prices are usually similar everywhere, so a gap this big may be a mistake in a hospital's file. Check with the hospital.")
 
-# what else might be billed
 category = matches["category"].iloc[0]
 st.info(f"**This is only the hospital's price.** {BILLING_NOTES[category]}")
 

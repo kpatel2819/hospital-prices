@@ -12,3 +12,4 @@ select
 from {{ ref('price_comparison') }} as p
 join {{ ref('procedures') }} as s on p.code = s.code
 where p.plan_type <> 'government'
+  and lower(p.setting) <> 'inpatient'
