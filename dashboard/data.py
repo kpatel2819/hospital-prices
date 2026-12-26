@@ -31,7 +31,10 @@ def connect():
 def load_comparison():
     query = """
         SELECT code, category, plan_type, procedure_name, insurer, hospital,
-               typical_price::float AS typical_price
+               typical_price::float AS typical_price,
+               low_price::float AS low_price,
+               high_price::float AS high_price,
+               method
         FROM analytics.hospital_comparison
     """
     with connect() as conn:
@@ -39,4 +42,5 @@ def load_comparison():
     return pd.DataFrame(rows, columns=[
         "code", "category", "plan_type", "procedure_name",
         "insurer", "hospital", "typical_price",
+        "low_price", "high_price", "method",
     ])

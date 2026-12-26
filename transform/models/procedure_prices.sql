@@ -7,9 +7,8 @@ select
     p.plan,
     p.plan_type,
     p.setting,
+    p.method,
     p.price
 from {{ ref('price_comparison') }} as p
 join {{ ref('procedures') }} as s on p.code = s.code
 where p.plan_type <> 'government'
-
--- prepares data for dashboard
