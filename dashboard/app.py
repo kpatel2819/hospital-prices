@@ -1,47 +1,34 @@
-import os
-import pandas as pd
-import psycopg
 import streamlit as st
-from dotenv import load_dotenv
+from data import BILLING_NOTES, HOSPITALS, PLAN_TYPES, load_comparison
 
-HOSPITALS = ["Emory University", "Grady", "Wellstar"]
-PLAN_TYPES = {
-    "Through a job (commercial)": "commercial",
-    "Bought yourself (exchange)": "exchange",
-    "Medicare Advantage": "medicare",
-}
-
-def connect():
-    load_dotenv()
-    return psycopg.connect(
-        host="localhost", port=5434,
-        user=os.environ["POSTGRES_USER"],
-        password=os.environ["POSTGRES_PASSWORD"],
-        dbname=os.environ["POSTGRES_DB"],
-    )
-
-@st.cache_data
-def load_comparison():
-    query = """
-        SELECT plan_type, procedure_name, insurer, hospital,
-               typical_price::float AS typical_price
-        FROM analytics.hospital_comparison
-    """
-    with connect() as conn:
-        rows = conn.execute(query).fetchall()
-    return pd.DataFrame(rows, columns=["plan_type", "procedure_name", "insurer", "hospital", "typical_price"])
-    
-#for the title and dropdown boxes
+# title and instructions
 st.title("Atlanta Hospital Price Comparer")
+with st.expander("How to use this"):
+    st.markdown("""
+1. Ask your doctor's office for the **procedure code**.
+2. Pick your type of insurance, procedure and insurance company below.
+3. Compare the hospitals, then **confirm the price** with your insurer and the hospital.
+4. Ask your doctor to send the order to the hospital you choose.
+
+This is for planned care. **In an emergency, go to the nearest ER.**
+""")
+
+# dropdown boxes
 data = load_comparison()
 plan_label = st.selectbox("Type of insurance", list(PLAN_TYPES))
 data = data[data["plan_type"] == PLAN_TYPES[plan_label]]
-procedure = st.selectbox("Procedure", sorted(data["procedure_name"].unique()))
+
+codes = dict(zip(data["procedure_name"], data["code"]))
+procedure = st.selectbox(
+    "Procedure (type a name or code)",
+    sorted(codes),
+    format_func=lambda name: f"{name} ({codes[name]})",
+)
 matches = data[data["procedure_name"] == procedure]
 insurer = st.selectbox("Insurance company", sorted(matches["insurer"].unique()))
 matches = matches[matches["insurer"] == insurer]
 
-#to display prices
+# prices at each hospital
 prices = dict(zip(matches["hospital"], matches["typical_price"]))
 for column, hospital in zip(st.columns(3), HOSPITALS):
     if hospital in prices:
@@ -49,6 +36,7 @@ for column, hospital in zip(st.columns(3), HOSPITALS):
     else:
         column.metric(hospital, "No price listed")
 
+# how big the gap is
 if len(prices) >= 2:
     cheapest = min(prices, key=prices.get)
     priciest = max(prices, key=prices.get)
@@ -56,7 +44,13 @@ if len(prices) >= 2:
     if times_more < 1.1:
         st.write("Prices are about the same at these hospitals.")
     else:
-        st.write(f"**{priciest}** costs {times_more:.1f} times as much as **{cheapest}**.")    
+        st.write(f"**{priciest}** costs {times_more:.1f} times as much as **{cheapest}**.")
+
+# what else might be billed
+category = matches["category"].iloc[0]
+st.info(f"**This is only the hospital's price.** {BILLING_NOTES[category]}")
+
+# chart
 st.bar_chart(matches, x="hospital", y="typical_price",
              x_label="Hospital", y_label="Typical price ($)")
 st.caption("Typical outpatient price for the plan type you picked, from each hospital's published price file. Your own cost depends on your plan.")
