@@ -45,3 +45,7 @@ code,name,category
 95810,Overnight sleep study,Procedure
 97110,Physical therapy exercises (15 minutes),Procedure
 99284,ER visit (serious),Emergency
+27447,Knee replacement,Surgery
+29881,Knee scope (torn cartilage),Surgery
+47562,Gallbladder removal,Surgery
+66984,Cataract surgery,Surgery

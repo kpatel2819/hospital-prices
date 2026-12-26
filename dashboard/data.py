@@ -16,6 +16,7 @@ BILLING_NOTES = {
     "Lab": "Collecting the sample and the office visit may be billed separately.",
     "Procedure": "The doctor, anesthesia and lab work may be billed separately, if you need them.",
     "Emergency": "Doctors, scans and lab tests may be billed separately.",
+    "Surgery": "The surgeon, anesthesia, implants, and follow-up care may be bulled seperately",
 }
 
 def connect():
