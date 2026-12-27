@@ -4,7 +4,7 @@ Compares what insurers pay for 50 common procedures at Atlanta's five major heal
 
 Hospitals have to publish their prices, but the files are huge and each one is laid out differently. This project cleans over 3 million prices into one dashboard where you pick your insurance and compare hospitals.
 
-**Example:** with Aetna, a leg joint MRI is $507.52 at Wellstar and $2,163 at Grady.
+**Example:** with Aetna, the same leg joint MRI ranges from $507.52 at Wellstar to $2,300 at Northside, over 4 times as much.
 
 ## How it works
 
