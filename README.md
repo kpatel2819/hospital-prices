@@ -6,6 +6,10 @@ Hospitals have to publish their prices, but the files are huge and each one is l
 
 **Example:** with Aetna, the same leg joint MRI ranges from $507.52 at Wellstar to $2,300 at Northside, over 4 times as much.
 
+
+<img width="1465" height="746" alt="Screenshot 2026-12-26 at 8 40 38 PM" src="https://github.com/user-attachments/assets/0e12019d-290e-4750-9ba1-3c72223e002f" />
+
+
 ## How it works
 
 S3 → Python → Postgres → dbt → Streamlit
